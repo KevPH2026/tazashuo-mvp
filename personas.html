@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人物库 — Ta咋说</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.page-hero{padding:140px 24px 60px;position:relative;z-index:2;text-align:center}
+.page-hero h1{font-size:clamp(36px,5vw,56px);font-weight:800;letter-spacing:-2px;margin-bottom:12px}
+.page-hero p{color:var(--text-dim);font-size:17px}
+
+.filter-bar{max-width:1200px;margin:0 auto 32px;padding:0 24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;position:relative;z-index:2}
+.filter-bar input{flex:1;min-width:200px;max-width:400px}
+.filter-btn{padding:8px 16px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:20px;color:var(--text-dim);font-size:13px;cursor:pointer;transition:all .2s}
+.filter-btn:hover,.filter-btn.active{border-color:var(--neon-cyan);color:var(--neon-cyan);background:rgba(0,240,255,.05)}
+
+.personas-grid{max-width:1200px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;z-index:2}
+.p-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.p-card:hover{border-color:rgba(255,0,160,.2);transform:translateY(-4px);box-shadow:0 8px 32px rgba(255,0,160,.08)}
+.p-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--neon-pink),transparent);opacity:0;transition:opacity .3s}
+.p-card:hover::before{opacity:1}
+.p-avatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--neon-pink),var(--neon-purple));display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:14px;box-shadow:0 4px 16px rgba(255,0,160,.2)}
+.p-card h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.p-card .en{font-size:12px;color:var(--text-muted);margin-bottom:8px}
+.p-card .tag{font-size:11px;color:var(--neon-cyan);background:rgba(0,240,255,.05);border:1px solid rgba(0,240,255,.15);padding:2px 10px;border-radius:12px;display:inline-block;margin-bottom:10px}
+.p-card p{font-size:13px;color:var(--text-dim);line-height:1.6;margin-bottom:12px}
+.p-meta{display:flex;gap:12px;font-size:12px;color:var(--text-muted)}
+.p-meta span{display:flex;align-items:center;gap:4px}
+
+@media(max-width:900px){.personas-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.personas-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:400px){.personas-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="particle-canvas"></canvas>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">T</div>
+      <span class="logo-text">Ta<span>咋说</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="personas.html" class="active">人物库</a>
+      <a href="distill.html">蒸馏工厂</a>
+      <a href="history.html">历史</a>
+      <a href="pricing.html">定价</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">登录</a>
+      <a href="chat.html" class="btn btn-primary btn-sm">开始对话</a>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="badge" style="margin-bottom:16px">★ 人物库</div>
+  <h1>选择一个人物，开始对话</h1>
+  <p>20+ 预置人物，每个都经过深度调研与质量验证</p>
+</section>
+
+<div class="filter-bar">
+  <input type="text" class="input" placeholder="搜索人物..." id="search">
+  <button class="filter-btn active">全部</button>
+  <button class="filter-btn">科技</button>
+  <button class="filter-btn">商业</button>
+  <button class="filter-btn">投资</button>
+  <button class="filter-btn">内容</button>
+  <button class="filter-btn">科学</button>
+</div>
+
+<div class="personas-grid" id="grid">
+  <a href="chat.html?p=jobs" class="p-card reveal">
+    <div class="p-avatar">👨‍🦰</div>
+    <h3>乔布斯</h3>
+    <div class="en">Steve Jobs</div>
+    <span class="tag">产品 / 设计</span>
+    <p>"品味即策略、聚焦即说不、端到端控制"</p>
+    <div class="p-meta"><span>💬 1.2k 对话</span><span>⭐ 4.9</span></div>
+  </a>
+  <a href="chat.html?p=musk" class="p-card reveal reveal-delay-1">
+    <div class="p-avatar">🚀</div>
+    <h3>马斯克</h3>
+    <div class="en">Elon Musk</div>
+    <span class="tag">科技 / 商业</span>
+    <p>"第一性原理、物理极限思维、规模速度"</p>
+    <div class="p-meta"><span>💬 2.1k 对话</span><span>⭐ 4.8</span></div>
+  </a>
+  <a href="chat.html?p=munger" class="p-card reveal reveal-delay-2">
+    <div class="p-avatar">💾</div>
+    <h3>芒格</h3>
+    <div class="en">Charlie Munger</div>
+    <span class="tag">投资 / 决策</span>
+    <p>"多元思维模型、逆向思考、能力圈理论"</p>
+    <div class="p-meta"><span>💬 980 对话</span><span>⭐ 4.9</span></div>
+  </a>
+  <a href="chat.html?p=feynman" class="p-card reveal reveal-delay-3">
+    <div class="p-avatar">🧪</div>
+    <h3>费曼</h3>
+    <div class="en">Richard Feynman</div>
+    <span class="tag">科学 / 教育</span>
+    <p>"第一性原理、对权威怀疑、最少必要知识"</p>
+    <div class="p-meta"><span>💬 850 对话</span><span>⭐ 4.9</span></div>
+  </a>
+  <a href="chat.html?p=naval" class="p-card reveal">
+    <div class="p-avatar">💎</div>
+    <h3>Naval</h3>
+    <div class="en">Naval Ravikant</div>
+    <span class="tag">创业 / 人生</span>
+    <p>"特定知识、杠杆思维、复利人生"</p>
+    <div class="p-meta"><span>💬 1.5k 对话</span><span>⭐ 4.8</span></div>
+  </a>
+  <a href="chat.html?p=graham" class="p-card reveal reveal-delay-1">
+    <div class="p-avatar">📚</div>
+    <h3>保罗·格雷厄姆</h3>
+    <div class="en">Paul Graham</div>
+    <span class="tag">创业 / 技术</span>
+    <p>"做人们想要的东西、黑客精神、初创公司=增长"</p>
+    <div class="p-meta"><span>💬 720 对话</span><span>⭐ 4.7</span></div>
+  </a>
+  <a href="chat.html?p=zhangyiming" class="p-card reveal reveal-delay-2">
+    <div class="p-avatar">📊</div>
+    <h3>张一鸣</h3>
+    <div class="en">Zhang Yiming</div>
+    <span class="tag">产品 / 管理</span>
+    <p>"延迟满足、Context not Control、推荐算法思维"</p>
+    <div class="p-meta"><span>💬 1.8k 对话</span><span>⭐ 4.9</span></div>
+  </a>
+  <a href="chat.html?p=zhangxuefeng" class="p-card reveal reveal-delay-3">
+    <div class="p-avatar">🎓</div>
+    <h3>张雪峰</h3>
+    <div class="en">Zhang Xuefeng</div>
+    <span class="tag">教育 / 表达</span>
+    <p>"信息差套利、实用主义、情绪价值"</p>
+    <div class="p-meta"><span>💬 2.3k 对话</span><span>⭐ 4.8</span></div>
+  </a>
+  <a href="chat.html?p=taleb" class="p-card reveal">
+    <div class="p-avatar">🐉</div>
+    <h3>塔勒布</h3>
+    <div class="en">Nassim Taleb</div>
+    <span class="tag">投资 / 哲学</span>
+    <p>"反脆弱、尾部风险管理、知识的僫妄"</p>
+    <div class="p-meta"><span>💬 640 对话</span><span>⭐ 4.7</span></div>
+  </a>
+  <a href="chat.html?p=mrbeast" class="p-card reveal reveal-delay-1">
+    <div class="p-avatar">🎮</div>
+    <h3>MrBeast</h3>
+    <div class="en">Jimmy Donaldson</div>
+    <span class="tag">内容 / 创作</span>
+    <p>"注意力工程、测试迭代、极致执行"</p>
+    <div class="p-meta"><span>💬 890 对话</span><span>⭐ 4.6</span></div>
+  </a>
+  <a href="chat.html?p=sunyuchen" class="p-card reveal reveal-delay-2">
+    <div class="p-avatar">👑</div>
+    <h3>孙宇晨</h3>
+    <div class="en">Justin Sun</div>
+    <span class="tag">营销 / 商业</span>
+    <p>"注意力最大化、叙事驱动、杠杆运营"</p>
+    <div class="p-meta"><span>💬 520 对话</span><span>⭐ 4.5</span></div>
+  </a>
+  <a href="chat.html?p=trump" class="p-card reveal reveal-delay-3">
+    <div class="p-avatar">🍊</div>
+    <h3>特朗普</h3>
+    <div class="en">Donald Trump</div>
+    <span class="tag">政治 / 传播</span>
+    <p>"重复强化、情感优先、零和博弈"</p>
+    <div class="p-meta"><span>💬 1.1k 对话</span><span>⭐ 4.4</span></div>
+  </a>
+</div>
+
+<script>
+// Particles (simplified)
+const c=document.getElementById('particle-canvas'),x=c.getContext('2d');
+let p=[];function r(){c.width=innerWidth;c.height=innerHeight}
+r();addEventListener('resize',r);
+for(let i=0;i<40;i++)p.push({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,s:Math.random()*2+.5,a:Math.random()*.3+.1});
+(function A(){x.clearRect(0,0,c.width,c.height);p.forEach((a,i)=>{a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>c.width)a.vx*=-1;if(a.y<0||a.y>c.height)a.vy*=-1;x.beginPath();x.arc(a.x,a.y,a.s,0,Math.PI*2);x.fillStyle=`rgba(0,240,255,${a.a})`;x.fill();});requestAnimationFrame(A)})();
+const observer=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

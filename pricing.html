@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>定价 — Ta咋说</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.page-hero{padding:140px 24px 60px;text-align:center;position:relative;z-index:2}
+.page-hero h1{font-size:clamp(36px,5vw,56px);font-weight:800;letter-spacing:-2px;margin-bottom:12px}
+.page-hero p{color:var(--text-dim);font-size:17px;max-width:500px;margin:0 auto}
+
+.pricing-grid{max-width:1000px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative;z-index:2;align-items:start}
+.price-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:36px 28px;transition:all .3s;position:relative}
+.price-card:hover{transform:translateY(-6px);border-color:rgba(0,240,255,.15);box-shadow:0 16px 48px rgba(0,0,0,.3)}
+.price-card.featured{border-color:rgba(255,0,160,.3);box-shadow:0 8px 32px rgba(255,0,160,.1)}
+.price-card.featured::before{content:'最受欢迎';position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:4px 16px;background:linear-gradient(135deg,var(--neon-pink),var(--neon-purple));color:#fff;font-size:12px;font-weight:600;border-radius:20px}
+.price-name{font-size:14px;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.price-amount{font-size:42px;font-weight:800;margin-bottom:4px}
+.price-amount span{font-size:16px;font-weight:500;color:var(--text-muted)}
+.price-period{font-size:14px;color:var(--text-muted);margin-bottom:24px}
+.price-features{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.price-features li{list-style:none;font-size:14px;color:var(--text-dim);display:flex;align-items:center;gap:10px}
+.price-features li.included{color:var(--text)}
+.price-features li::before{content:'✕';color:var(--text-muted);font-size:12px;width:16px;text-align:center}
+.price-features li.included::before{content:'✓';color:var(--neon-cyan)}
+
+@media(max-width:768px){.pricing-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="particle-canvas"></canvas>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">T</div>
+      <span class="logo-text">Ta<span>咋说</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="personas.html">人物库</a>
+      <a href="distill.html">蒸馏工厂</a>
+      <a href="history.html">历史</a>
+      <a href="pricing.html" class="active">定价</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">登录</a>
+      <a href="chat.html" class="btn btn-primary btn-sm">开始对话</a>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="badge" style="margin-bottom:16px">💰 定价</div>
+  <h1>选择适合你的方案</h1>
+  <p>免费开始，随时升级。无隐藏费用，随时取消。</p>
+</section>
+
+<div class="pricing-grid">
+  <div class="price-card reveal">
+    <div class="price-name">免费版</div>
+    <div class="price-amount">¥0<span>/月</span></div>
+    <div class="price-period">永久免费</div>
+    <ul class="price-features">
+      <li class="included">每天 3 次对话</li>
+      <li class="included">5 个预置人物</li>
+      <li class="included">对话历史保存</li>
+      <li>自定义蒸馏</li>
+      <li>多视角对比</li>
+      <li>风格改写</li>
+      <li>无广告</li>
+    </ul>
+    <a href="login.html" class="btn btn-ghost" style="width:100%;justify-content:center">注册开始</a>
+  </div>
+  <div class="price-card featured reveal reveal-delay-1">
+    <div class="price-name">Pro</div>
+    <div class="price-amount">¥39<span>/月</span></div>
+    <div class="price-period">或 ¥390/年 （省 78）</div>
+    <ul class="price-features">
+      <li class="included">无限对话</li>
+      <li class="included">全部预置人物</li>
+      <li class="included">自定义蒸馏 3 个人物</li>
+      <li class="included">多视角对比</li>
+      <li class="included">风格改写</li>
+      <li class="included">无广告</li>
+      <li class="included">优先客服支持</li>
+    </ul>
+    <a href="login.html" class="btn btn-primary" style="width:100%;justify-content:center">升级 Pro →</a>
+  </div>
+  <div class="price-card reveal reveal-delay-2">
+    <div class="price-name">Team</div>
+    <div class="price-amount">¥199<span>/人/月</span></div>
+    <div class="price-period">最少 3 人起订</div>
+    <ul class="price-features">
+      <li class="included">Pro 全部功能</li>
+      <li class="included">团队协作空间</li>
+      <li class="included">共享人物库</li>
+      <li class="included">管理员后台</li>
+      <li class="included">API 接入</li>
+      <li class="included">专属客户成功经理</li>
+      <li class="included">SLA 保障</li>
+    </ul>
+    <a href="login.html" class="btn btn-ghost" style="width:100%;justify-content:center">联系销售</a>
+  </div>
+</div>
+
+<script>
+const c=document.getElementById('particle-canvas'),x=c.getContext('2d');
+let p=[];function r(){c.width=innerWidth;c.height=innerHeight}
+r();addEventListener('resize',r);
+for(let i=0;i<40;i++)p.push({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,s:Math.random()*2+.5,a:Math.random()*.3+.1});
+(function A(){x.clearRect(0,0,c.width,c.height);p.forEach(a=>{a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>c.width)a.vx*=-1;if(a.y<0||a.y>c.height)a.vy*=-1;x.beginPath();x.arc(a.x,a.y,a.s,0,Math.PI*2);x.fillStyle=`rgba(255,0,160,${a.a})`;x.fill()});requestAnimationFrame(A)})();
+const observer=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

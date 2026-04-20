@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ta咋说 — 看看他会怎么说</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:140px 24px 80px;overflow:hidden}
+.hero-glow{position:absolute;width:700px;height:700px;border-radius:50%;filter:blur(140px);opacity:.15;background:radial-gradient(circle,var(--neon-pink),transparent 70%);top:-200px;right:-200px;pointer-events:none}
+.hero-glow-2{position:absolute;width:500px;height:500px;border-radius:50%;filter:blur(120px);opacity:.1;background:radial-gradient(circle,var(--neon-cyan),transparent 70%);bottom:-100px;left:-100px;pointer-events:none}
+.hero-inner{position:relative;z-index:2;max-width:1100px;width:100%;text-align:center}
+.hero h1{font-size:clamp(56px,10vw,120px);font-weight:900;line-height:1;letter-spacing:-4px;margin-bottom:24px}
+.hero h1 .gradient{background:linear-gradient(135deg,#fff 0%,var(--neon-pink) 30%,var(--neon-cyan) 70%,#fff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:20px;color:var(--text-dim);max-width:580px;margin:0 auto 40px;line-height:1.8}
+.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:64px}
+.hero-stats{display:flex;gap:48px;justify-content:center;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat .num{font-size:36px;font-weight:800;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-stat .label{font-size:13px;color:var(--text-dim);margin-top:4px}
+
+/* Preview personas */
+.preview-section{padding:80px 24px;position:relative;z-index:2}
+.preview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1200px;margin:0 auto}
+.persona-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;text-align:center;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.persona-card:hover{border-color:rgba(0,240,255,.2);transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,240,255,.08)}
+.persona-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--neon-cyan),transparent);opacity:0;transition:opacity .3s}
+.persona-card:hover::before{opacity:1}
+.persona-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--neon-pink),var(--neon-purple));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 16px;box-shadow:0 4px 20px rgba(255,0,160,.2)}
+.persona-card h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.persona-card .tag{font-size:12px;color:var(--neon-cyan);margin-bottom:10px}
+.persona-card p{font-size:13px;color:var(--text-dim);line-height:1.6}
+
+/* Features */
+.features-section{padding:100px 24px;position:relative;z-index:2;background:linear-gradient(180deg,transparent,rgba(0,240,255,.015),transparent)}
+.feature-icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,rgba(0,240,255,.1),rgba(139,92,246,.1));border:1px solid rgba(0,240,255,.15);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px}
+.feature-card h3{font-size:20px;font-weight:700;margin-bottom:10px}
+.feature-card p{font-size:14px;color:var(--text-dim);line-height:1.7}
+
+/* CTA */
+.cta-section{padding:100px 24px;position:relative;z-index:2;text-align:center}
+.cta-inner{max-width:700px;margin:0 auto;padding:60px 40px;border-radius:var(--radius);border:1px solid var(--border);background:linear-gradient(135deg,rgba(255,0,160,.05),rgba(0,240,255,.05));position:relative;overflow:hidden}
+.cta-inner::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--neon-pink),var(--neon-cyan),transparent)}
+.cta-inner h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:16px}
+.cta-inner p{font-size:17px;color:var(--text-dim);margin-bottom:32px}
+
+@media(max-width:768px){.preview-grid{grid-template-columns:repeat(2,1fr)}.hero-stats{gap:24px}}
+@media(max-width:480px){.preview-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="particle-canvas"></canvas>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">T</div>
+      <span class="logo-text">Ta<span>咋说</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="personas.html">人物库</a>
+      <a href="distill.html">蒸馏工厂</a>
+      <a href="history.html">历史</a>
+      <a href="pricing.html">定价</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">登录</a>
+      <a href="personas.html" class="btn btn-primary btn-sm">开始体验</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-inner">
+    <div class="badge" style="margin-bottom:28px">🚀 AI 人物思维分身平台</div>
+    <h1>
+      <span class="glitch" data-text="看看他会怎么说">看看他会怎么说</span>
+    </h1>
+    <p class="hero-sub">
+      输入一个人名，让乔布斯、马斯克、芒格、张一鸣给你打工。<br>
+      不是模仿，是提炼思维框架。
+    </p>
+    <div class="hero-actions">
+      <a href="personas.html" class="btn btn-primary btn-lg">免费开始体验 →</a>
+      <a href="distill.html" class="btn btn-ghost btn-lg">蒸馏你的人物</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">20+</div>
+        <div class="label">预置人物</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">6</div>
+        <div class="label">调研维度</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">10min</div>
+        <div class="label">蒸馏一个人</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Preview Personas -->
+<section class="preview-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">★ 热门人物</div>
+      <h2 class="section-title">即开即用的思维分身</h2>
+      <p class="section-desc">每个人物都经过深度调研，提炼心智模型与表达 DNA</p>
+    </div>
+    <div class="preview-grid">
+      <a href="chat.html?p=jobs" class="persona-card reveal">
+        <div class="persona-avatar">👨‍🦰</div>
+        <h3>乔布斯</h3>
+        <div class="tag">产品 / 设计</div>
+        <p>"品味即策略"<br>聚焦即说不<br>端到端控制</p>
+      </a>
+      <a href="chat.html?p=musk" class="persona-card reveal reveal-delay-1">
+        <div class="persona-avatar">🚀</div>
+        <h3>马斯克</h3>
+        <div class="tag">科技 / 商业</div>
+        <p>"第一性原理"<br>物理极限思维<br>规模速度</p>
+      </a>
+      <a href="chat.html?p=munger" class="persona-card reveal reveal-delay-2">
+        <div class="persona-avatar">💾</div>
+        <h3>芒格</h3>
+        <div class="tag">投资 / 决策</div>
+        <p>"多元思维模型"<br>逆向思考<br>能力圈</p>
+      </a>
+      <a href="chat.html?p=zhangyiming" class="persona-card reveal reveal-delay-3">
+        <div class="persona-avatar">📊</div>
+        <h3>张一鸣</h3>
+        <div class="tag">产品 / 管理</div>
+        <p>"延迟满足"<br>Context not Control<br>推荐算法思维</p>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="personas.html" class="btn btn-ghost">查看全部 20+ 人物 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">⚙️ 核心能力</div>
+      <h2 class="section-title">不是聊天，是思维框架</h2>
+      <p class="section-desc">每个分身都包含心智模型、决策启发式、表达 DNA</p>
+    </div>
+    <div class="grid-3">
+      <div class="card feature-card reveal">
+        <div class="feature-icon">👨‍🔬</div>
+        <h3>人物库</h3>
+        <p>20+ 预置人物即开即用。乔布斯、马斯克、芒格、费曼、张一鸣…每个都经过深度调研与质量验证。</p>
+      </div>
+      <div class="card feature-card reveal reveal-delay-1">
+        <div class="feature-icon">⚙️</div>
+        <h3>蒸馏工厂</h3>
+        <p>输入人名或上传素材，AI 自动完成 6 维度并行调研，10 分钟生成专属人物分身。</p>
+      </div>
+      <div class="card feature-card reveal reveal-delay-2">
+        <div class="feature-icon">👁️</div>
+        <h3>多视角对比</h3>
+        <p>输入一个问题，同时看 3 个人怎么回答。价值观冲突、方法论差异一目了然。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <h2>准备好借用别人的大脑了吗？</h2>
+      <p>免费开始，每天 3 次对话机会。无需信用卡。</p>
+      <div class="hero-actions" style="margin-bottom:0">
+        <a href="personas.html" class="btn btn-primary btn-lg">免费开始体验 →</a>
+        <a href="pricing.html" class="btn btn-ghost btn-lg">查看定价</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">T</div>
+        <span class="logo-text">Ta<span>咋说</span></span>
+      </a>
+      <p>每个外贸人的 AI 营销队友<br>与您的客户增长结果直接绑定</p>
+    </div>
+    <div class="footer-col">
+      <h4>产品</h4>
+      <a href="personas.html">人物库</a>
+      <a href="distill.html">蒸馏工厂</a>
+      <a href="chat.html">对话</a>
+      <a href="history.html">历史</a>
+    </div>
+    <div class="footer-col">
+      <h4>资源</h4>
+      <a href="#">使用指南</a>
+      <a href="#">API 文档</a>
+      <a href="#">更新日志</a>
+    </div>
+    <div class="footer-col">
+      <h4>关于</h4>
+      <a href="#">关于我们</a>
+      <a href="#">联系支持</a>
+      <a href="#">隐私政策</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Ta咋说. All rights reserved.</span>
+    <span>基于 nuwa-skill 开源框架构建</span>
+  </div>
+</footer>
+
+<script>
+// Particles
+const c=document.getElementById('particle-canvas'),x=c.getContext('2d');
+let p=[]; const N=60;
+function r(){c.width=innerWidth;c.height=innerHeight}
+r(); addEventListener('resize',r);
+class P{constructor(){this.x=Math.random()*c.width;this.y=Math.random()*c.height;this.vx=(Math.random()-.5)*.3;this.vy=(Math.random()-.5)*.3;this.s=Math.random()*2+.5;this.a=Math.random()*.4+.15}}
+for(let i=0;i<N;i++)p.push(new P());
+(function A(){x.clearRect(0,0,c.width,c.height);p.forEach((a,i)=>{a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>c.width)a.vx*=-1;if(a.y<0||a.y>c.height)a.vy*=-1;x.beginPath();x.arc(a.x,a.y,a.s,0,Math.PI*2);x.fillStyle=`rgba(0,240,255,${a.a})`;x.fill();for(let j=i+1;j<p.length;j++){const dx=a.x-p[j].x,dy=a.y-p[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<150){x.beginPath();x.moveTo(a.x,a.y);x.lineTo(p[j].x,p[j].y);x.strokeStyle=`rgba(139,92,246,${.06*(1-d/150)})`;x.lineWidth=.5;x.stroke()}}});requestAnimationFrame(A)})();
+
+// Reveal
+const observer=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

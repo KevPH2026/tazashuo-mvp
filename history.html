@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>对话历史 — Ta咋说</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.page-hero{padding:140px 24px 60px;text-align:center;position:relative;z-index:2}
+.page-hero h1{font-size:clamp(36px,5vw,56px);font-weight:800;letter-spacing:-2px;margin-bottom:12px}
+.page-hero p{color:var(--text-dim);font-size:17px}
+
+.history-list{max-width:800px;margin:0 auto;padding:0 24px 80px;position:relative;z-index:2}
+.history-item{display:flex;gap:16px;padding:20px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px;transition:all .3s;cursor:pointer}
+.history-item:hover{border-color:rgba(0,240,255,.2);transform:translateX(4px)}
+.history-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--neon-pink),var(--neon-purple));display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.history-content{flex:1;min-width:0}
+.history-content h4{font-size:15px;font-weight:600;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history-content p{font-size:13px;color:var(--text-dim);line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history-meta{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:12px;color:var(--text-muted)}
+.history-actions{display:flex;gap:8px;align-items:center}
+.icon-btn-sm{width:32px;height:32px;border-radius:6px;background:rgba(255,255,255,.03);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-dim);cursor:pointer;transition:all .2s;font-size:13px}
+.icon-btn-sm:hover{border-color:var(--neon-pink);color:var(--neon-pink)}
+.empty-state{text-align:center;padding:80px 24px}
+.empty-state .icon{font-size:64px;margin-bottom:20px}
+.empty-state h3{font-size:20px;font-weight:700;margin-bottom:8px}
+.empty-state p{color:var(--text-dim);font-size:15px;margin-bottom:24px}
+</style>
+</head>
+<body>
+<canvas id="particle-canvas"></canvas>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">T</div>
+      <span class="logo-text">Ta<span>咋说</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="personas.html">人物库</a>
+      <a href="distill.html">蒸馏工厂</a>
+      <a href="history.html" class="active">历史</a>
+      <a href="pricing.html">定价</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">登录</a>
+      <a href="chat.html" class="btn btn-primary btn-sm">开始对话</a>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="badge" style="margin-bottom:16px">📜 对话历史</div>
+  <h1>你的所有对话</h1>
+  <p>保存、收藏、回顾与乔布斯、马斯克们的每一次交流</p>
+</section>
+
+<div class="history-list">
+  <a href="chat.html?p=jobs" class="history-item reveal">
+    <div class="history-avatar">👨‍🦰</div>
+    <div class="history-content">
+      <h4>乔布斯 · 如何评价我们的新产品概念？</h4>
+      <p>首先，我不关心你的产品有多少功能。我关心的是品味、聚焦、端到端...</p>
+      <div class="history-meta">
+        <span>乔布斯</span>
+        <span>·</span>
+        <span>2 小时前</span>
+        <span>·</span>
+        <span>6 条消息</span>
+      </div>
+    </div>
+    <div class="history-actions">
+      <button class="icon-btn-sm">⭐</button>
+      <button class="icon-btn-sm">🗑️</button>
+    </div>
+  </a>
+  <a href="chat.html?p=musk" class="history-item reveal reveal-delay-1">
+    <div class="history-avatar">🚀</div>
+    <div class="history-content">
+      <h4>马斯克 · 第一性原理怎么应用到获客成本优化？</h4>
+      <p>你必须先问：这个问题的物理极限是什么？如果你不知道极限，你就不知道什么是可能...</p>
+      <div class="history-meta">
+        <span>马斯克</span>
+        <span>·</span>
+        <span>昨天</span>
+        <span>·</span>
+        <span>12 条消息</span>
+      </div>
+    </div>
+    <div class="history-actions">
+      <button class="icon-btn-sm">⭐</button>
+      <button class="icon-btn-sm">🗑️</button>
+    </div>
+  </a>
+  <a href="chat.html?p=munger" class="history-item reveal reveal-delay-2">
+    <div class="history-avatar">💾</div>
+    <div class="history-content">
+      <h4>芒格 · 这笔投资该不该做？</h4>
+      <p>反向思考一下：什么因素会让这笔投资失败？如果我们能列出所有失败原因...</p>
+      <div class="history-meta">
+        <span>芒格</span>
+        <span>·</span>
+        <span>3 天前</span>
+        <span>·</span>
+        <span>8 条消息</span>
+      </div>
+    </div>
+    <div class="history-actions">
+      <button class="icon-btn-sm" style="color:var(--neon-pink)">⭐</button>
+      <button class="icon-btn-sm">🗑️</button>
+    </div>
+  </a>
+  <a href="chat.html?p=zhangyiming" class="history-item reveal reveal-delay-3">
+    <div class="history-avatar">📊</div>
+    <div class="history-content">
+      <h4>张一鸣 · 如何判断这个赛道是否值得做？</h4>
+      <p>Context not Control。我们不要控制每一个细节，而是构建一个好的系统让优秀的人和内容涌现...</p>
+      <div class="history-meta">
+        <span>张一鸣</span>
+        <span>·</span>
+        <span>1 周前</span>
+        <span>·</span>
+        <span>15 条消息</span>
+      </div>
+    </div>
+    <div class="history-actions">
+      <button class="icon-btn-sm">⭐</button>
+      <button class="icon-btn-sm">🗑️</button>
+    </div>
+  </a>
+  <a href="chat.html?p=jobs" class="history-item reveal">
+    <div class="history-avatar">👨‍🦰</div>
+    <div class="history-content">
+      <h4>乔布斯 · 用你的风格重写这个产品介绍</h4>
+      <p>你的产品介绍太复杂了。消费者不想知道你的技术参数，他们想知道这个产品能让他们的生活变得多好...</p>
+      <div class="history-meta">
+        <span>乔布斯</span>
+        <span>·</span>
+        <span>2 周前</span>
+        <span>·</span>
+        <span>4 条消息</span>
+      </div>
+    </div>
+    <div class="history-actions">
+      <button class="icon-btn-sm" style="color:var(--neon-pink)">⭐</button>
+      <button class="icon-btn-sm">🗑️</button>
+    </div>
+  </a>
+</div>
+
+<script>
+const c=document.getElementById('particle-canvas'),x=c.getContext('2d');
+let p=[];function r(){c.width=innerWidth;c.height=innerHeight}
+r();addEventListener('resize',r);
+for(let i=0;i<40;i++)p.push({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,s:Math.random()*2+.5,a:Math.random()*.3+.1});
+(function A(){x.clearRect(0,0,c.width,c.height);p.forEach(a=>{a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>c.width)a.vx*=-1;if(a.y<0||a.y>c.height)a.vy*=-1;x.beginPath();x.arc(a.x,a.y,a.s,0,Math.PI*2);x.fillStyle=`rgba(139,92,246,${a.a})`;x.fill()});requestAnimationFrame(A)})();
+const observer=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
